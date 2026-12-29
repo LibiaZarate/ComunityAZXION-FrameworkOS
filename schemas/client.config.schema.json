@@ -38,7 +38,19 @@
     "adoption_budget": {"type": "object", "required": ["operator_role", "max_daily_actions", "measured_by"], "properties": {"operator_role": {"type": "string", "minLength": 2}, "max_daily_actions": {"type": "integer", "minimum": 1}, "measured_by": {"type": "string", "minLength": 2}}, "additionalProperties": false},
     "operating_cadence": {"type": "object", "required": ["daily_review", "monday_decision_brief", "weekly_kaizen", "experiment_primary_variables"], "properties": {"daily_review": {"type": "boolean"}, "monday_decision_brief": {"type": "boolean"}, "weekly_kaizen": {"type": "boolean"}, "experiment_primary_variables": {"type": "integer", "const": 1}}, "additionalProperties": false},
     "quality_gates": {"type": "object", "required": ["minimum_metric_coverage", "coverage_evaluated_by_segment", "require_source_for_metrics", "require_acceptance_criteria", "require_rollback_for_production_changes", "show_not_measurable_when_incomplete", "require_control_arm_for_experiments", "track_deployment_debt", "track_external_blockers"], "properties": {"minimum_metric_coverage": {"type": "number", "minimum": 0, "maximum": 1}, "coverage_evaluated_by_segment": {"type": "boolean"}, "require_source_for_metrics": {"type": "boolean"}, "require_acceptance_criteria": {"type": "boolean"}, "require_rollback_for_production_changes": {"type": "boolean"}, "show_not_measurable_when_incomplete": {"type": "boolean"}, "require_control_arm_for_experiments": {"type": "boolean"}, "track_deployment_debt": {"type": "boolean"}, "track_external_blockers": {"type": "boolean"}}, "additionalProperties": false},
-    "security": {"type": "object", "required": ["isolated_repository", "isolated_database", "secrets_in_environment_only", "production_human_approval"], "properties": {"isolated_repository": {"type": "boolean"}, "isolated_database": {"type": "boolean"}, "secrets_in_environment_only": {"type": "boolean"}, "production_human_approval": {"type": "boolean"}}, "additionalProperties": false}
+    "security": {"type": "object", "required": ["isolated_repository", "isolated_database", "secrets_in_environment_only", "production_human_approval"], "properties": {"isolated_repository": {"type": "boolean"}, "isolated_database": {"type": "boolean"}, "secrets_in_environment_only": {"type": "boolean"}, "production_human_approval": {"type": "boolean"}, "real_data_import_authorized": {"type": "boolean"}}, "additionalProperties": false},
+    "laboratorio": {
+      "type": "object",
+      "required": ["enabled", "db_schema", "approver", "context_files", "channels", "stages", "observable_stages", "revenue_stage", "revenue_source", "followup"],
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "channels": {"type": "array", "items": {"type": "object", "required": ["platform", "zernio_account_id", "identity"]}},
+        "stages": {"type": "array", "items": {"type": "object", "required": ["code", "label", "evidence"]}},
+        "observable_stages": {"type": "object", "required": ["auto_approved"]},
+        "followup": {"type": "object"}
+      }
+    },
+    "rutinas": {"type": "array", "items": {"type": "object", "required": ["slug", "cadencia", "hora", "ventana_horas", "programada"], "properties": {"slug": {"type": "string"}, "cadencia": {"type": "string"}, "hora": {"type": "string"}, "ventana_horas": {"type": "integer", "minimum": 1}, "programada": {"type": "boolean"}}, "additionalProperties": false}}
   },
   "additionalProperties": false
 }

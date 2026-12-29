@@ -15,6 +15,8 @@ Esta plantilla te ayuda a convertir la operación comercial real de tu negocio e
 9. **Valida antes de producción** con [`skills/validar-instancia/SKILL.md`](skills/validar-instancia/SKILL.md) y [`docs/validation-and-release.md`](docs/validation-and-release.md).
 10. **Opera, registra evidencia y mejora** con [`skills/operar-kaizen-comercial/SKILL.md`](skills/operar-kaizen-comercial/SKILL.md).
 
+11. **Cuando tu proceso ya esté escrito, activa las rutinas** con [`INSTALAR.md`](skills/laboratorio-conversacional-diario/INSTALAR.md). Empiezan en modo observación: leen y reportan, sin guardar nada.
+
 ## Qué debe quedar claro
 
 - Qué resultado económico importa y cómo se confirma.

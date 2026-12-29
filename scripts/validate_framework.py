@@ -24,6 +24,14 @@ REQUIRED = [
     "sops/limites-de-operacion.md", "sops/incidentes-y-bugs.md", "sops/gates.yaml", "sops/calidad-de-datos.yaml",
     "skills/instalar-sistema-cliente/SKILL.md", "skills/diagnosticar-sistema-comercial/SKILL.md",
     "skills/operar-kaizen-comercial/SKILL.md", "skills/validar-instancia/SKILL.md", "skills/reconciliar-fuentes/SKILL.md", "skills/registrar-incidente/SKILL.md",
+    "skills/laboratorio-conversacional-diario/SKILL.md",
+    "skills/curacion-de-datos/SKILL.md",
+    "skills/arquitecto-comercial/SKILL.md",
+    "skills/arte-del-seguimiento/SKILL.md",
+    "skills/voz-del-negocio/SKILL.md",
+    "skills/inteligencia-de-negocio/SKILL.md",
+    "skills/vigia/SKILL.md",
+    "skills/CONTRATO-DE-RUTINAS.md", "docs/calidad-antes-de-publicar.md", "infraestructura/supabase/00-conversaciones.sql",
     "agentes/README.md", "agentes/agent.template.yaml", "agentes/eval.template.yaml",
     "infraestructura/supabase/05-comercial.sql", "infraestructura/supabase/06-migracion-comercial-v2.sql",
 ]
@@ -116,6 +124,12 @@ def validate_config(root: Path, errors: list[str], instance: bool) -> dict[str, 
             errors.append(f"client.config.yaml sin llenar: {label}")
     if instance and get_path(config, ("business", "current_constraint")) in (None, "", "unknown"):
         errors.append("client.config.yaml: current_constraint sigue sin diagnóstico")
+    # Con el laboratorio encendido, un valor en plantilla es algo que la IA tendría que adivinar.
+    lab = config.get("laboratorio")
+    if instance and isinstance(lab, dict) and lab.get("enabled") is True:
+        for where, value in walk_strings(lab, "laboratorio"):
+            if PLACEHOLDER.search(value):
+                errors.append(f"client.config.yaml sin llenar: {where}")
     budget = get_path(config, ("adoption_budget", "max_daily_actions"))
     if budget is not None and (not isinstance(budget, int) or budget < 1):
         errors.append("client.config.yaml: max_daily_actions debe ser entero positivo")

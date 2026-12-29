@@ -9,6 +9,10 @@
 3. Si la tarea toca un proceso, consulta su `framework.md` en `procesos/` y el dominio relacionado.
 4. Consulta solamente las fuentes necesarias para la tarea. Declara vacíos y contradicciones; no inventes datos.
 
+## Rutinas
+
+Si el dueño pide el reporte del día, revisar conversaciones, leads u objeciones, sigue `skills/laboratorio-conversacional-diario/SKILL.md`. Para diagnóstico usa `skills/arquitecto-comercial/`; para seguimientos, `skills/arte-del-seguimiento/`; para calidad de datos, `skills/curacion-de-datos/`; para tableros, `skills/inteligencia-de-negocio/`; para saber si todo corre, `skills/vigia/`. Si `laboratorio.enabled` es `false`, di qué falta configurar. Ninguna envía mensajes.
+
 ## Propósito y reglas del negocio
 
 Describe aquí qué vende el negocio, a quién, cómo genera ingresos y cuál es su resultado prioritario. Completa reglas aprobadas de interacción y autoridad durante onboarding; no presupongas preferencias.
